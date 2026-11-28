@@ -1,0 +1,115 @@
+/* ==========================================================
+   Kalima Consulting — shared stylesheet
+   Every page links to this one file. Change a colour here and
+   the whole site updates.
+   ========================================================== */
+
+/* ---------- 1. Brand palette (taken from the logo) ---------- */
+:root {
+  --brand:        #01458E;  /* logo blue — headers, buttons, links */
+  --brand-dark:   #00305F;  /* hover states, footer */
+  --brand-light:  #E7EEF7;  /* soft tinted backgrounds, cards */
+  --brand-mid:    #4F7FBF;  /* secondary accents, borders */
+  --white:        #FFFFFF;  /* logo white — text on blue */
+  --ink:          #14202E;  /* main body text */
+  --muted:        #5A6676;  /* secondary text, dates */
+  --line:         #D6DEE8;  /* thin dividers */
+
+  --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px;
+  --max-width: 1040px;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main { flex: 1; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--brand); text-underline-offset: 3px; }
+a:hover { color: var(--brand-dark); }
+h1, h2, h3 { line-height: 1.2; font-weight: 800; color: var(--brand-dark); }
+h1 { font-size: clamp(2rem, 4vw + 1rem, 3.2rem); margin: 0 0 .5em; }
+h2 { font-size: clamp(1.5rem, 2vw + 1rem, 2rem); margin: 1.6em 0 .5em; }
+h3 { font-size: 1.25rem; margin: 0 0 .4em; }
+:focus-visible { outline: 3px solid var(--brand-mid); outline-offset: 3px; }
+
+.container { width: min(100% - 2.5rem, var(--max-width)); margin-inline: auto; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--white); padding: .5rem 1rem; z-index: 10; }
+
+/* ---------- 3. Header & navigation ---------- */
+.site-header { background: var(--brand); color: var(--white); }
+.site-header .container {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-block: .9rem; flex-wrap: wrap;
+}
+.site-logo img { height: 40px; width: auto; }
+.site-nav ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; flex-wrap: wrap; }
+.site-nav a {
+  color: var(--white); text-decoration: none; font-weight: 700;
+  padding: .45rem .9rem; border-radius: 999px; display: inline-block;
+}
+.site-nav a:hover { background: rgba(255,255,255,.14); color: var(--white); }
+.site-nav a[aria-current="page"] { background: var(--white); color: var(--brand); }
+
+/* ---------- 4. Hero (big intro band on the homepage) ---------- */
+.hero { background: var(--brand); color: var(--white); padding: 4rem 0 5rem; position: relative; overflow: hidden; }
+.hero h1 { color: var(--white); max-width: 18ch; }
+.hero p { font-size: 1.2rem; max-width: 52ch; opacity: .92; }
+.hero-mark {
+  position: absolute; right: -60px; top: 50%; translate: 0 -50%;
+  width: 380px; opacity: .18; pointer-events: none;
+}
+
+/* ---------- 5. Page header (top of inner pages) ---------- */
+.page-header { background: var(--brand-light); padding: 3rem 0 2.5rem; }
+.page-header p { color: var(--muted); max-width: 60ch; margin: 0; }
+
+/* ---------- 6. Sections, cards, buttons ---------- */
+.section { padding: 3.5rem 0; }
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.card {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.5rem; display: flex; flex-direction: column; gap: .4rem;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(1,69,142,.12); }
+.card p { margin: 0; color: var(--muted); }
+.card .meta { font-size: .85rem; color: var(--brand-mid); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.card a.stretched { text-decoration: none; color: inherit; }
+
+.btn {
+  display: inline-block; background: var(--white); color: var(--brand);
+  font-weight: 800; padding: .75rem 1.4rem; border-radius: 999px; text-decoration: none;
+}
+.btn:hover { background: var(--brand-light); color: var(--brand-dark); }
+.btn-blue { background: var(--brand); color: var(--white); }
+.btn-blue:hover { background: var(--brand-dark); color: var(--white); }
+
+.prose { max-width: 68ch; }
+.prose p, .prose li { margin-block: .6em; }
+
+/* ---------- 7. Footer ---------- */
+.site-footer { background: var(--brand-dark); color: rgba(255,255,255,.85); padding: 2rem 0; font-size: .95rem; }
+.site-footer .container { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; justify-content: space-between; }
+.site-footer img { width: 32px; height: 32px; border-radius: 6px; }
+.site-footer a { color: var(--white); }
+.footer-brand { display: flex; align-items: center; gap: .7rem; }
+
+/* ---------- 8. Small screens ---------- */
+@media (max-width: 640px) {
+  .site-header .container { justify-content: center; }
+  .hero { padding: 3rem 0 3.5rem; }
+  .hero-mark { width: 220px; right: -70px; }
+}
